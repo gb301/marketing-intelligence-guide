@@ -1611,37 +1611,30 @@
 <div class="page" id="page-mcp-build-vs-buy">
   <div class="breadcrumb">Implementation › <span>MCPs &amp; Build vs. Buy</span></div>
   <h1>MCPs &amp; Build vs. Buy</h1>
-  <p>MI exposes its unified data layer to AI agents via MCP (Model Context Protocol) — an open standard for governed AI access to data systems. This means Claude, Agentforce, or any MCP-compatible agent can query MI's Semantic Data Model, run analysis, create data streams, and manage dashboards through a single governed interface.</p>
+  <p>MI exposes its unified data layer via MCP (Model Context Protocol) — an open standard for governed AI access to data systems. This is what prompts the question from customers who already use Claude: why not just connect it ourselves?</p>
 
-  <h2>What You Can Do Through the MI MCP</h2>
-  <ul>
-    <li>Query the SDM in natural language — "which campaigns are underperforming this quarter?"</li>
-    <li>Create and edit data streams without an implementation partner</li>
-    <li>Build custom visualizations and share them with existing dashboard permissions already in place</li>
-    <li>Governance, security, and access control are native — not bolted on</li>
-  </ul>
-
-  <h2>Build vs. Buy: "We Can Just Use Claude"</h2>
-  <p>Customers who already use Claude often push back here. The question isn't whether Claude is capable — it is. The question is what you're connecting it to, and who maintains that connection.</p>
+  <h2>"We Can Just Use Claude" — Handling the Objection</h2>
+  <p>The question isn't whether Claude is capable — it is. The question is what you're connecting it to, and who maintains that connection.</p>
 
   <h3>Data completeness &amp; restatements</h3>
-  <p>When was your attribution data last restated? How does the pipeline handle rolling periods, campaign renames, or retroactive spend adjustments? Custom Claude pipelines typically receive a snapshot — they don't know what changed, only what's there now. MI's connectors absorb restatements natively; the agent always reads corrected data.</p>
+  <p>When was your attribution data last restated? How does the pipeline handle rolling periods, campaign renames, or retroactive spend adjustments? Custom pipelines typically receive a snapshot — they don't know what changed, only what's there now. MI's connectors absorb restatements natively; the agent always reads corrected data.</p>
 
   <h3>API changes &amp; ownership</h3>
-  <p>Platforms change and retire their APIs regularly — Meta most frequently. The question to ask: who gets paged when a call breaks, and how quickly would you know? Apps Script triggers run as the person who created them. If the scripts and tokens sit in one person's account, the pipeline goes down when that person is out or leaves. MI's connectors absorb those changes — your analyst doesn't get paged.</p>
+  <p>Platforms change and retire their APIs regularly — Meta most frequently. The question to ask: who gets paged when a call breaks, and how quickly would you know? Custom scripts run as the person who created them. If the scripts and tokens sit in one person's account, the pipeline goes down when that person is out or leaves. MI's connectors absorb those changes — your analyst doesn't get paged.</p>
 
   <h3>Security &amp; access</h3>
-  <p>This approach often exposes information in Sheets and LLM context windows. Check who can open them, where the API credentials are stored, and whether partner, customer, or campaign data needs to be kept separate as more people get access. Custom pipelines often trade security review for speed — worth knowing what that exposure looks like before scaling.</p>
+  <p>Custom pipelines often expose data in Sheets and LLM context windows. Check who can open them, where the API credentials are stored, and whether partner, customer, or campaign data needs to be kept separate as more people get access. Custom pipelines often trade security review for speed — worth knowing what that exposure looks like before scaling.</p>
 
   <h3>Business definitions</h3>
-  <p>Some logic lives in Apps Script, some in mapping tables, and some in Claude's understanding of your business. That's fine until a new stakeholder asks what "net ROAS" means, or a second agent gets built. Keep every definition in one place that the agent reads rather than reinterprets — then "net ROAS" means the same thing to every stakeholder and every future agent.</p>
+  <p>Some logic lives in custom scripts, some in mapping tables, and some in Claude's understanding of your business. That's fine until a new stakeholder asks what "net ROAS" means, or a second agent gets built. Keep every definition in one place that the agent reads rather than reinterprets — then "net ROAS" means the same thing to every stakeholder and every future agent.</p>
 
-  <h2>What MI Adds</h2>
+  <h2>What the MI MCP Gives You Instead</h2>
   <ul>
     <li><strong>Pipes you don't maintain</strong> — MI's connectors absorb API changes, restatements, and currency normalization, so your analyst's time goes into analysis</li>
     <li><strong>One set of definitions</strong> — taxonomy, harmonization, and calculated metrics defined once; Claude queries them through the MI MCP server instead of rebuilding the logic each time</li>
     <li><strong>Your own views</strong> — custom visualizations created by Claude through the MCP, shared with the same permissions as any dashboard</li>
-    <li><strong>Admin by asking</strong> — the MCP also covers setup: creating data streams, editing dashboards, without an implementation partner</li>
+    <li><strong>Governance native, not bolted on</strong> — security, access control, and data permissions are built into the layer Claude is querying, not managed separately in the pipeline</li>
+    <li><strong>Natural language queries against the full SDM</strong> — "which campaigns are underperforming this quarter?" — grounded in corrected, unified data, not a snapshot</li>
   </ul>
 
   <div class="page-nav">
